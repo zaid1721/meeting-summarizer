@@ -2,6 +2,8 @@
 
 An AI-powered web application that converts meeting recordings into structured, actionable meeting intelligence.
 
+<img width="1365" height="683" alt="image" src="https://github.com/user-attachments/assets/596c5ae8-f676-4782-b7cb-8aabe02dfbbe" />
+
 Upload a meeting recording and the application automatically:
 
 * Transcribes the audio using **Groq Whisper**
@@ -18,6 +20,8 @@ Upload a meeting recording and the application automatically:
 
 ### 🎙️ Audio Meeting Upload
 
+<img width="1363" height="674" alt="image" src="https://github.com/user-attachments/assets/81ef7fea-c364-4454-810e-a4821eda3b25" />
+
 Upload meeting recordings directly through the dashboard.
 
 Supported browser audio formats include:
@@ -32,11 +36,15 @@ The frontend sends the selected recording to the FastAPI backend for processing.
 
 ### 📝 Automatic Transcription
 
+<img width="1365" height="679" alt="image" src="https://github.com/user-attachments/assets/c7fb82c6-1efd-4b36-b453-cf83835f77c5" />
+
 The backend uses **Groq's Whisper Large V3 Turbo** model to convert the meeting recording into text.
 
 The transcription service sends the uploaded audio to the Groq transcription API and returns the generated transcript to the application.
 
 ### 🤖 AI Meeting Summarization
+
+<img width="1365" height="678" alt="image" src="https://github.com/user-attachments/assets/9a1f14ef-55cf-45ff-98eb-49dcd64263df" />
 
 The generated transcript is passed to **Google Gemini** for meeting analysis.
 
@@ -71,6 +79,8 @@ The complete generated transcript can be viewed from the results interface.
 The transcript can be expanded or collapsed to keep the dashboard clean and easy to navigate.
 
 ### 🗂️ Meeting History
+
+<img width="1365" height="634" alt="image" src="https://github.com/user-attachments/assets/23d4c0c1-961e-4aa8-9cab-371a8f4ad724" />
 
 Previously processed meetings can be accessed through the **Meeting History** section.
 
