@@ -2,7 +2,7 @@
 
 An AI-powered web application that converts meeting recordings into structured, actionable meeting intelligence.
 
-<img width="1365" height="683" alt="image" src="https://github.com/user-attachments/assets/596c5ae8-f676-4782-b7cb-8aabe02dfbbe" />
+https://github.com/user-attachments/assets/90bdbdb2-819d-4ede-b4bd-5c4d64f086b6
 
 Upload a meeting recording and the application automatically:
 
