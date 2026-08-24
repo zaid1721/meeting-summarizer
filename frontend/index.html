@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Meeting Summarizer - AI-powered meeting transcription, summaries, decisions and action items."
+  >
+
+  <title>Meeting Intelligence | Meeting Summarizer</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- =========================
+         TOP NAVIGATION
+    ========================== -->
+
+    <header class="topbar">
+
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="brand-copy">
+          <span class="brand-name">Meeting Intelligence</span>
+          <span class="brand-caption">AI Meeting Workspace</span>
+        </div>
+      </div>
+
+      <nav class="top-navigation" aria-label="Main navigation">
+
+        <button
+          type="button"
+          id="dashboardNavBtn"
+          class="nav-button active"
+          aria-label="Open dashboard"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button
+          type="button"
+          id="historyNavBtn"
+          class="nav-button"
+          aria-label="Open meeting history"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path>
+            <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"></path>
+            <path d="M8 7h8"></path>
+            <path d="M8 11h6"></path>
+          </svg>
+          <span>Meeting History</span>
+          <span id="historyCountBadge" class="nav-badge hidden">0</span>
+        </button>
+
+      </nav>
+
+      <div class="topbar-status">
+        <span class="status-dot"></span>
+        <span>Local workspace</span>
+      </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+      <!-- =========================
+           DASHBOARD VIEW
+      ========================== -->
+
+      <section
+        id="dashboardView"
+        class="view active-view"
+        aria-labelledby="dashboardTitle"
+      >
+
+        <div class="page-heading">
+
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              MEETING WORKSPACE
+            </div>
+
+            <h1 id="dashboardTitle">
+              Turn conversations into
+              <span>clear outcomes.</span>
+            </h1>
+
+            <p>
+              Upload a meeting recording and transform it into a structured
+              transcript, summary, key decisions, and actionable tasks.
+            </p>
+          </div>
+
+          <div class="heading-meta">
+            <div class="secure-indicator">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3 5 6v5c0 4.5 2.9 8.5 7 10 4.1-1.5 7-5.5 7-10V6l-7-3Z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>Private browser workspace</span>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- =========================
+             DASHBOARD METRICS
+        ========================== -->
+
+        <div class="metrics-grid">
+
+          <article class="metric-card">
+            <div class="metric-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"></path>
+                <path d="M5 11a7 7 0 0 0 14 0"></path>
+                <path d="M12 18v3"></path>
+                <path d="M8 21h8"></path>
+              </svg>
+            </div>
+
+            <div>
+              <span class="metric-label">Meetings processed</span>
+              <strong id="meetingsProcessedMetric">0</strong>
+            </div>
+          </article>
+
+
+          <article class="metric-card">
+            <div class="metric-icon accent">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19V5"></path>
+                <path d="M4 19h16"></path>
+                <path d="m7 15 4-5 3 3 5-7"></path>
+              </svg>
+            </div>
+
+            <div>
+              <span class="metric-label">Latest activity</span>
+              <strong id="latestActivityMetric">Ready</strong>
+            </div>
+          </article>
+
+
+          <article class="metric-card">
+            <div class="metric-icon success">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3 5 6v5c0 4.5 2.9 8.5 7 10 4.1-1.5 7-5.5 7-10V6l-7-3Z"></path>
+                <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+              </svg>
+            </div>
+
+            <div>
+              <span class="metric-label">Workspace status</span>
+              <strong>Operational</strong>
+            </div>
+          </article>
+
+        </div>
+
+
+        <!-- =========================
+             UPLOAD WORKSPACE
+        ========================== -->
+
+        <section class="workspace-card">
+
+          <div class="workspace-card-header">
+
+            <div>
+              <span class="section-label">NEW MEETING</span>
+
+              <h2>Summarize a recording</h2>
+
+              <p>
+                Upload an audio recording to begin the meeting intelligence
+                workflow.
+              </p>
+            </div>
+
+            <div class="workflow-indicator">
+              <span class="workflow-dot"></span>
+              <span>Ready to process</span>
+            </div>
+
+          </div>
+
+
+          <div
+            id="dropZone"
+            class="drop-zone"
+            tabindex="0"
+            role="button"
+            aria-label="Choose a meeting audio file"
+          >
+
+            <div class="upload-visual">
+
+              <div class="upload-icon">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 16V4"></path>
+                  <path d="m7 9 5-5 5 5"></path>
+                  <path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path>
+                </svg>
+
+              </div>
+
+            </div>
+
+
+            <div class="drop-zone-content">
+
+              <h3>Drop your meeting audio here</h3>
+
+              <p>
+                or
+                <label
+                  for="audioInput"
+                  class="browse-link"
+                >
+                  browse files
+                </label>
+              </p>
+
+              <span class="supported-formats">
+                MP3 · WAV · M4A · OGG · other browser-supported audio
+              </span>
+
+            </div>
+
+            <input
+              type="file"
+              id="audioInput"
+              class="file-input"
+              accept=".mp3,.wav,.m4a,.ogg,audio/*"
+            >
+
+          </div>
+
+
+          <!-- Selected file -->
+
+          <div
+            id="selectedFileCard"
+            class="selected-file-card hidden"
+          >
+
+            <div class="selected-file-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+                <path d="M14 3v5h5"></path>
+                <path d="M9 13h6"></path>
+                <path d="M9 17h4"></path>
+              </svg>
+            </div>
+
+            <div class="selected-file-details">
+
+              <strong id="fileName">
+                No file selected
+              </strong>
+
+              <span id="fileMeta">
+                Select an audio file to continue
+              </span>
+
+            </div>
+
+            <button
+              type="button"
+              id="removeFileBtn"
+              class="icon-button"
+              aria-label="Remove selected file"
+              title="Remove selected file"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 7 10 10"></path>
+                <path d="m17 7-10 10"></path>
+              </svg>
+            </button>
+
+          </div>
+
+
+          <!-- Upload progress -->
+
+          <div
+            id="progressPanel"
+            class="progress-panel hidden"
+            aria-live="polite"
+          >
+
+            <div class="progress-header">
+
+              <div class="progress-stage">
+                <span
+                  id="progressSpinner"
+                  class="spinner"
+                ></span>
+
+                <div>
+                  <strong id="progressTitle">
+                    Preparing upload
+                  </strong>
+
+                  <span id="progressSubtitle">
+                    Getting your recording ready...
+                  </span>
+                </div>
+              </div>
+
+              <strong id="progressPercentage">
+                0%
+              </strong>
+
+            </div>
+
+            <div class="progress-track">
+              <div
+                id="progressBar"
+                class="progress-bar"
+                style="width: 0%"
+              ></div>
+            </div>
+
+            <div class="processing-note">
+              <span id="processingNote">
+                Upload progress is shown while the audio is being transferred.
+              </span>
+            </div>
+
+          </div>
+
+
+          <!-- Upload error -->
+
+          <div
+            id="errorPanel"
+            class="error-panel hidden"
+            role="alert"
+          >
+
+            <div class="error-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 8v5"></path>
+                <path d="M12 16.5h.01"></path>
+              </svg>
+            </div>
+
+            <div class="error-content">
+              <strong id="errorTitle">Unable to process meeting</strong>
+              <p id="errorMessage"></p>
+            </div>
+
+            <button
+              type="button"
+              id="retryBtn"
+              class="secondary-button small"
+            >
+              Try again
+            </button>
+
+          </div>
+
+
+          <div class="workspace-actions">
+
+            <div class="action-helper">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3a9 9 0 1 0 9 9"></path>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              <span>Processing may take a moment depending on recording length.</span>
+            </div>
+
+            <button
+              type="button"
+              id="summarizeBtn"
+              class="primary-button"
+              disabled
+            >
+              <span class="button-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v18"></path>
+                  <path d="M5 10h14"></path>
+                  <path d="M7 7h10"></path>
+                  <path d="M8 16h8"></path>
+                </svg>
+              </span>
+
+              <span id="summarizeBtnText">Summarize Meeting</span>
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <!-- =========================
+             CURRENT MEETING RESULTS
+        ========================== -->
+
+        <section
+          id="resultsSection"
+          class="results-section hidden"
+          aria-labelledby="resultsHeading"
+        >
+
+          <div class="results-heading">
+
+            <div>
+              <span class="section-label">MEETING RESULTS</span>
+
+              <h2 id="resultsHeading">
+                Meeting intelligence
+              </h2>
+
+              <p id="resultFileName">
+                Processed meeting
+              </p>
+            </div>
+
+            <div class="success-pill">
+              <span></span>
+              Processed successfully
+            </div>
+
+          </div>
+
+
+          <div class="results-grid">
+
+            <!-- Summary -->
+
+            <article class="result-card summary-card">
+
+              <div class="result-card-header">
+
+                <div class="result-card-title">
+
+                  <div class="result-icon summary-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 4h14v16H5z"></path>
+                      <path d="M8 8h8"></path>
+                      <path d="M8 12h8"></path>
+                      <path d="M8 16h5"></path>
+                    </svg>
+                  </div>
+
+                  <div>
+                    <span>01</span>
+                    <h3>Meeting Summary</h3>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div
+                id="summaryOutput"
+                class="result-content rich-text"
+              >
+                No summary available.
+              </div>
+
+            </article>
+
+
+            <!-- Key Decisions -->
+
+            <article class="result-card decisions-card">
+
+              <div class="result-card-header">
+
+                <div class="result-card-title">
+
+                  <div class="result-icon decision-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 3 5 6v5c0 4.5 2.9 8.5 7 10 4.1-1.5 7-5.5 7-10V6l-7-3Z"></path>
+                      <path d="m8.5 12 2.2 2.2 4.8-5"></path>
+                    </svg>
+                  </div>
+
+                  <div>
+                    <span>02</span>
+                    <h3>Key Decisions</h3>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div
+                id="decisionsOutput"
+                class="result-content"
+              >
+                No key decisions available.
+              </div>
+
+            </article>
+
+
+            <!-- Action Items -->
+
+            <article class="result-card action-card">
+
+              <div class="result-card-header">
+
+                <div class="result-card-title">
+
+                  <div class="result-icon action-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                      <path d="m8 12 2.5 2.5L16 9"></path>
+                    </svg>
+                  </div>
+
+                  <div>
+                    <span>03</span>
+                    <h3>Action Items</h3>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div
+                id="actionItemsOutput"
+                class="result-content"
+              >
+                No action items available.
+              </div>
+
+            </article>
+
+          </div>
+
+
+          <!-- Transcript -->
+
+          <article class="transcript-card">
+
+            <div class="transcript-header">
+
+              <div class="transcript-heading">
+
+                <div class="result-icon transcript-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+                    <path d="M14 3v5h5"></path>
+                    <path d="M8 12h8"></path>
+                    <path d="M8 16h6"></path>
+                  </svg>
+                </div>
+
+                <div>
+                  <span class="section-label">SOURCE MATERIAL</span>
+                  <h3>Full Transcript</h3>
+                </div>
+
+              </div>
+
+              <button
+                type="button"
+                id="transcriptToggleBtn"
+                class="secondary-button small"
+                aria-expanded="false"
+              >
+                <span>Show transcript</span>
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+
+            </div>
+
+            <div
+              id="transcriptOutput"
+              class="transcript-content collapsed"
+            >
+              No transcript available.
+            </div>
+
+          </article>
+
+
+          <!-- Current audio -->
+
+          <article
+            id="currentAudioCard"
+            class="audio-card hidden"
+          >
+
+            <div class="audio-card-info">
+
+              <div class="audio-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9v6"></path>
+                  <path d="M8 6v12"></path>
+                  <path d="M12 4v16"></path>
+                  <path d="M16 7v10"></path>
+                  <path d="M20 9v6"></path>
+                </svg>
+              </div>
+
+              <div>
+                <span class="section-label">ORIGINAL RECORDING</span>
+                <h3>Meeting audio</h3>
+                <p id="currentAudioName">Original recording</p>
+              </div>
+
+            </div>
+
+            <div class="audio-controls">
+
+              <audio
+                id="currentAudioPlayer"
+                controls
+                preload="metadata"
+              ></audio>
+
+              <a
+                id="currentAudioDownload"
+                class="secondary-button small download-link"
+                href="#"
+                download
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v11"></path>
+                  <path d="m7 11 5 5 5-5"></path>
+                  <path d="M5 20h14"></path>
+                </svg>
+                Download Audio
+              </a>
+
+            </div>
+
+          </article>
+
+        </section>
+
+      </section>
+
+
+      <!-- =========================
+           MEETING HISTORY VIEW
+      ========================== -->
+
+      <section
+        id="historyView"
+        class="view"
+        aria-labelledby="historyHeading"
+      >
+
+        <div class="history-heading">
+
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              ARCHIVE
+            </div>
+
+            <h1 id="historyHeading">
+              Meeting <span>History</span>
+            </h1>
+
+            <p>
+              Review previously processed meetings, decisions, action items,
+              transcripts, and original recordings.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="historyBackBtn"
+            class="secondary-button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+            Back to Dashboard
+          </button>
+
+        </div>
+
+
+        <div class="history-toolbar">
+
+          <div class="history-summary">
+            <span class="history-count-number" id="historyTotal">
+              0
+            </span>
+
+            <span>
+              saved meeting<span id="historyPlural">s</span>
+            </span>
+          </div>
+
+          <div class="history-toolbar-actions">
+
+            <button
+              type="button"
+              id="clearHistoryBtn"
+              class="danger-button small"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M6 7l1 14h10l1-14"></path>
+                <path d="M9 7V4h6v3"></path>
+              </svg>
+              Clear history
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- Empty history -->
+
+        <div
+          id="emptyHistory"
+          class="empty-history"
+        >
+
+          <div class="empty-history-visual">
+
+            <div class="empty-history-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 5h14v14H5z"></path>
+                <path d="M8 9h8"></path>
+                <path d="M8 13h6"></path>
+                <path d="M8 17h4"></path>
+              </svg>
+            </div>
+
+          </div>
+
+          <span class="section-label">YOUR ARCHIVE IS EMPTY</span>
+
+          <h2>No meetings summarized yet</h2>
+
+          <p>
+            Process your first meeting and it will appear here automatically.
+            Your history is stored locally in this browser.
+          </p>
+
+          <button
+            type="button"
+            id="emptyHistoryCta"
+            class="primary-button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="M5 12h14"></path>
+            </svg>
+            Summarize Your First Meeting
+          </button>
+
+        </div>
+
+
+        <!-- History layout -->
+
+        <div
+          id="historyLayout"
+          class="history-layout hidden"
+        >
+
+          <aside
+            id="historyList"
+            class="history-list"
+            aria-label="Saved meetings"
+          >
+          </aside>
+
+
+          <section
+            id="historyDetail"
+            class="history-detail"
+            aria-label="Meeting details"
+          >
+
+            <div class="history-detail-placeholder">
+
+              <div class="placeholder-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 5h14v14H5z"></path>
+                  <path d="M9 9h6"></path>
+                  <path d="M9 13h6"></path>
+                  <path d="M9 17h3"></path>
+                </svg>
+              </div>
+
+              <h2>Select a meeting</h2>
+
+              <p>
+                Choose a meeting from your history to view its complete
+                intelligence report.
+              </p>
+
+            </div>
+
+          </section>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+
+    <div
+      id="toast"
+      class="toast"
+      role="status"
+      aria-live="polite"
+    >
+
+      <div class="toast-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m5 12 4 4L19 6"></path>
+        </svg>
+      </div>
+
+      <div>
+        <strong id="toastTitle">Success</strong>
+        <span id="toastMessage"></span>
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         CONFIRMATION MODAL
+    ========================== -->
+
+    <div
+      id="confirmationModal"
+      class="modal-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <div class="modal">
+
+        <div class="modal-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M6 7l1 14h10l1-14"></path>
+            <path d="M9 7V4h6v3"></path>
+          </svg>
+        </div>
+
+        <h2 id="modalTitle">
+          Clear meeting history?
+        </h2>
+
+        <p>
+          This will permanently remove all saved meetings and locally stored
+          audio from this browser. This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            id="modalCancelBtn"
+            class="secondary-button"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            id="modalConfirmBtn"
+            class="danger-button"
+          >
+            Clear History
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         MOBILE NAVIGATION
+    ========================== -->
+
+    <div class="mobile-bottom-nav">
+
+      <button
+        type="button"
+        id="mobileDashboardBtn"
+        class="mobile-nav-button active"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Dashboard</span>
+      </button>
+
+      <button
+        type="button"
+        id="mobileHistoryBtn"
+        class="mobile-nav-button"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path>
+          <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"></path>
+        </svg>
+        <span>History</span>
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
